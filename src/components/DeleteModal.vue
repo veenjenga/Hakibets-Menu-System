@@ -9,7 +9,7 @@
       </div>
       <p class="text-gray-600 mb-6">Are you sure you want to delete this menu item? This action cannot be undone.</p>
       <div class="flex justify-end space-x-3">
-        <button @click="showDeleteModal = false" class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors rounded-button whitespace-nowrap cursor-pointer">
+        <button @click="$emit('cancel')" class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors rounded-button whitespace-nowrap cursor-pointer">
           Cancel
         </button>
         <button @click="confirmDelete" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors rounded-button whitespace-nowrap cursor-pointer">
