@@ -31,29 +31,33 @@ public class MenuItemServiceImpl implements MenuItemService {
 
     @Override
     public MenuItemDTO getById(Long id) {
-        return repository.findById(id).map(this::toDTO).orElseThrow(() -> new ResourceNotFoundException("MenuItem not found with id " + id));
+        return repository.findById(id).map(this::toDTO)
+                .orElseThrow(() -> new ResourceNotFoundException("MenuItem not found with id " + id));
     }
 
     @Override
     public MenuItemDTO create(MenuItemDTO dto) {
         MenuItem entity = toEntity(dto);
-        return toDTO(repository.save(entity)); // Database handles createdAt/updatedAt
+        return toDTO(repository.save(entity));
     }
 
     @Override
     public MenuItemDTO update(Long id, MenuItemDTO dto) {
-        MenuItem entity = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("MenuItem not found with id " + id));
+        MenuItem entity = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("MenuItem not found with id " + id));
         BeanUtils.copyProperties(dto, entity, "id", "createdAt", "updatedAt", "categoryMenu");
-        if (dto.getCategory_menu_id() != null) { // Use getCategoryMenuId() implicitly via Lombok
-            CategoryMenu categoryMenu = categoryMenuRepository.findById(dto.getCategory_menu_id()).orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + dto.getCategory_menu_id()));
+        if (dto.getCategory_menu_id() != null) {
+            CategoryMenu categoryMenu = categoryMenuRepository.findById(dto.getCategory_menu_id())
+                    .orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + dto.getCategory_menu_id()));
             entity.setCategoryMenu(categoryMenu);
         }
-        return toDTO(repository.save(entity)); // Database handles updatedAt
+        return toDTO(repository.save(entity));
     }
 
     @Override
     public void delete(Long id) {
-        MenuItem entity = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("MenuItem not found with id " + id));
+        MenuItem entity = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("MenuItem not found with id " + id));
         repository.delete(entity);
     }
 
@@ -62,7 +66,7 @@ public class MenuItemServiceImpl implements MenuItemService {
         BeanUtils.copyProperties(entity, dto);
         dto.setCreatedDate(entity.getCreatedAt() != null ? entity.getCreatedAt().toString() : null);
         dto.setUpdatedDate(entity.getUpdatedAt() != null ? entity.getUpdatedAt().toString() : null);
-        if (entity.getCategoryMenu() != null) dto.setCategory_menu_id(entity.getCategoryMenu().getId()); // Use setCategoryMenuId implicitly
+        if (entity.getCategoryMenu() != null) dto.setCategory_menu_id(entity.getCategoryMenu().getId());
         return dto;
     }
 
@@ -70,13 +74,14 @@ public class MenuItemServiceImpl implements MenuItemService {
         MenuItem entity = new MenuItem();
         BeanUtils.copyProperties(dto, entity, "categoryMenuId");
         if (dto.getCreatedDate() != null) {
-            entity.setCreatedAt(LocalDateTime.parse(dto.getCreatedDate())); // Adjust parsing if needed
+            entity.setCreatedAt(LocalDateTime.parse(dto.getCreatedDate()));
         }
         if (dto.getUpdatedDate() != null) {
-            entity.setUpdatedAt(LocalDateTime.parse(dto.getUpdatedDate())); // Adjust parsing if needed
+            entity.setUpdatedAt(LocalDateTime.parse(dto.getUpdatedDate()));
         }
         if (dto.getCategory_menu_id() != null) {
-            CategoryMenu categoryMenu = categoryMenuRepository.findById(dto.getCategory_menu_id()).orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + dto.getCategory_menu_id()));
+            CategoryMenu categoryMenu = categoryMenuRepository.findById(dto.getCategory_menu_id())
+                    .orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + dto.getCategory_menu_id()));
             entity.setCategoryMenu(categoryMenu);
         }
         return entity;

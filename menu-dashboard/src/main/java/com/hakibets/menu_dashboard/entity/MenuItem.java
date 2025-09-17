@@ -38,10 +38,9 @@ public class MenuItem {
     @JoinColumn(name = "category_menu_id", nullable = false)
     private CategoryMenu categoryMenu;
 
-    // Optional: Constructor to set defaults (though DB handles this)
     public MenuItem() {
-        this.createdAt = LocalDateTime.now(); // Override if needed, or let DB handle
-        this.updatedAt = LocalDateTime.now(); // Override if needed, or let DB handle
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
 }

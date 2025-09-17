@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Data;
 
-import java.time.LocalDateTime; // Changed from LocalDate to LocalDateTime
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "category_menu")
@@ -21,21 +21,21 @@ public class CategoryMenu {
     @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "priority", nullable = true) // Matches table's YES null
+    @Column(name = "priority", nullable = true)
     private Integer priority;
 
     @Column(name = "status", nullable = false)
     private String status;
 
-    @Column(name = "created_at", nullable = true) // Matches table's YES null with default
+    @Column(name = "created_at", nullable = true)
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", nullable = true) // Matches table's YES null with default
+    @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
 
     // Optional: Constructor to set defaults
     public CategoryMenu() {
-        this.createdAt = LocalDateTime.now(); // Override if needed, or let DB handle
-        this.updatedAt = LocalDateTime.now(); // Override if needed, or let DB handle
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 }

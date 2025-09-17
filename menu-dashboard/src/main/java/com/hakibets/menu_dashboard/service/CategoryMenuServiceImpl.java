@@ -28,35 +28,38 @@ public class CategoryMenuServiceImpl implements CategoryMenuService {
 
     @Override
     public CategoryMenuDTO getById(Long id) {
-        return repository.findById(id).map(this::toDTO).orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + id));
+        return repository.findById(id).map(this::toDTO)
+                .orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + id));
     }
 
     @Override
     public CategoryMenuDTO create(CategoryMenuDTO dto) {
         CategoryMenu entity = toEntity(dto);
-        entity.setCreatedAt(LocalDate.now().atStartOfDay()); // Convert LocalDate to LocalDateTime
-        entity.setUpdatedAt(LocalDateTime.now()); // Use LocalDateTime directly
+        entity.setCreatedAt(LocalDate.now().atStartOfDay());
+        entity.setUpdatedAt(LocalDateTime.now());
         return toDTO(repository.save(entity));
     }
 
     @Override
     public CategoryMenuDTO update(Long id, CategoryMenuDTO dto) {
-        CategoryMenu entity = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + id));
-        BeanUtils.copyProperties(dto, entity, "id", "createdAt", "updatedAt"); // Updated field names
-        entity.setUpdatedAt(LocalDateTime.now()); // Use LocalDateTime
+        CategoryMenu entity = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + id));
+        BeanUtils.copyProperties(dto, entity, "id", "createdAt", "updatedAt");
+        entity.setUpdatedAt(LocalDateTime.now());
         return toDTO(repository.save(entity));
     }
 
     @Override
     public void delete(Long id) {
-        CategoryMenu entity = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + id));
+        CategoryMenu entity = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + id));
         repository.delete(entity);
     }
 
     private CategoryMenuDTO toDTO(CategoryMenu entity) {
         CategoryMenuDTO dto = new CategoryMenuDTO();
         BeanUtils.copyProperties(entity, dto);
-        // Convert LocalDateTime to String for DTO
+
         dto.setCreatedDate(entity.getCreatedAt() != null ? entity.getCreatedAt().toString() : null);
         dto.setUpdatedDate(entity.getUpdatedAt() != null ? entity.getUpdatedAt().toString() : null);
         return dto;
@@ -65,12 +68,12 @@ public class CategoryMenuServiceImpl implements CategoryMenuService {
     private CategoryMenu toEntity(CategoryMenuDTO dto) {
         CategoryMenu entity = new CategoryMenu();
         BeanUtils.copyProperties(dto, entity);
-        // If DTO provides dates as strings, parse them (optional, adjust based on DTO)
+
         if (dto.getCreatedDate() != null) {
-            entity.setCreatedAt(LocalDateTime.parse(dto.getCreatedDate())); // Adjust parsing if needed
+            entity.setCreatedAt(LocalDateTime.parse(dto.getCreatedDate()));
         }
         if (dto.getUpdatedDate() != null) {
-            entity.setUpdatedAt(LocalDateTime.parse(dto.getUpdatedDate())); // Adjust parsing if needed
+            entity.setUpdatedAt(LocalDateTime.parse(dto.getUpdatedDate()));
         }
         return entity;
     }

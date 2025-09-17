@@ -6,5 +6,4 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CategoryMenuRepository extends JpaRepository<CategoryMenu, Long> {
-    // You can add custom queries here later (e.g., findByName)
 }

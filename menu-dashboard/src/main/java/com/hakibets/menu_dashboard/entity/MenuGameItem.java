@@ -42,9 +42,8 @@ public class MenuGameItem {
     @JoinColumn(name = "menu_item_id", nullable = true)
     private MenuItem menuItem;
 
-    // Optional: Constructor to set defaults (though DB handles this)
     public MenuGameItem() {
-        this.createdAt = LocalDateTime.now(); // Override if needed, or let DB handle
-        this.updatedAt = LocalDateTime.now(); // Override if needed, or let DB handle
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 }
