@@ -15,9 +15,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import java.util.Date;
 
-@Configuration
-@EnableWebSecurity
-@Profile("custom-security")
+@Configuration //Tells spring that the class is a special instruction manual for setting up the app
+@EnableWebSecurity //Turns on spring security
+@Profile("custom-security") //security rules only apply if the app runs with the "custom-security" profile (set in application.properties with spring.profiles.active=custom-security).
 public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final CustomAuthenticationProvider customAuthenticationProvider;
@@ -29,21 +29,26 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception { //sets up the security chain using an HttpSecurity object (a tool from Spring to define rules).
         System.out.println("Configuring SecurityFilterChain at " + new Date());
         http
-                .csrf(csrf -> {
+                .csrf(csrf -> { //Cross-Site Request Forgery protection
                     System.out.println("Disabling CSRF at " + new Date());
                     csrf.disable();
                 })
+                /*.sessionManagement(session -> ...) controls how the app handles user sessions (like keeping track of who’s logged in).
+                sessionCreationPolicy(SessionCreationPolicy.STATELESS) sets it to “stateless,” meaning the app won’t remember users between requests.
+                Instead, each request must include a token, which is better for APIs.
+                 */
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> {
                     System.out.println("Permitting /api/auth/** and securing others at " + new Date());
                     auth.requestMatchers("/api/auth/**").permitAll()
                             .anyRequest().authenticated();
                 })
+                //This lets the filter check the JWT token first, ensuring only valid token holders get through to protected areas.
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
-        return http.build();
+        return http.build();// finalizes the security chain and returns it to Spring to use. It’s like locking in all the rules.
     }
 
     @Bean

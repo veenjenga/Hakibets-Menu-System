@@ -21,6 +21,10 @@ public class CategoryMenuServiceImpl implements CategoryMenuService {
         this.repository = repository;
     }
 
+    /*.stream() turns the list into a flow for processing.
+    .map(this::toDTO) transforms each entity into a CategoryMenuDTO using the toDTO method
+    .collect(Collectors.toList()) gathers the results into a new list to return.
+     */
     @Override
     public List<CategoryMenuDTO> getAll() {
         return repository.findAll(Sort.by("priority").ascending()).stream().map(this::toDTO).collect(Collectors.toList());
@@ -44,7 +48,7 @@ public class CategoryMenuServiceImpl implements CategoryMenuService {
     public CategoryMenuDTO update(Long id, CategoryMenuDTO dto) {
         CategoryMenu entity = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("CategoryMenu not found with id " + id));
-        BeanUtils.copyProperties(dto, entity, "id", "createdAt", "updatedAt");
+        BeanUtils.copyProperties(dto, entity, "id", "createdAt", "updatedAt");//Copies data from the DTO to the entity, skipping id, createdAt, and updatedAt to preserve original values.
         entity.setUpdatedAt(LocalDateTime.now());
         return toDTO(repository.save(entity));
     }

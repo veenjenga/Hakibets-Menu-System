@@ -18,6 +18,7 @@ public class CustomAuthenticationProvider implements org.springframework.securit
         this.passwordEncoder = passwordEncoder;
     }
 
+    //This is the main method that checks login credentials.
     @Override
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
         String username = authentication.getName();
